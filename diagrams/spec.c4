@@ -1,0 +1,106 @@
+specification {
+  element actor {
+    style {
+      shape person
+      color green
+    }
+  }
+
+  element external {
+    style {
+      shape rectangle
+      color muted
+      border dashed
+    }
+  }
+
+  element product {
+    style {
+      shape rectangle
+      color indigo
+      icon tech:rust
+    }
+  }
+
+  element tool {
+    style {
+      shape rectangle
+      color blue
+      icon tech:rust
+    }
+  }
+
+  element extensionPack {
+    style {
+      shape rectangle
+      color amber
+      icon tech:typescript
+    }
+  }
+
+  element docs {
+    style {
+      shape browser
+      color slate
+    }
+  }
+
+  element workspace {
+    style {
+      shape rectangle
+      color slate
+    }
+  }
+
+  element cognitionCrate {
+    style {
+      shape rectangle
+      color sky
+      icon tech:rust
+    }
+  }
+
+  element runtimeCrate {
+    style {
+      shape rectangle
+      color blue
+      icon tech:rust
+    }
+  }
+
+  element connectorCrate {
+    style {
+      shape rectangle
+      color amber
+      icon tech:rust
+    }
+  }
+
+  element database {
+    style {
+      shape storage
+      color green
+      icon tech:sqlite
+    }
+  }
+
+  relationship uses {
+    color slate
+    line solid
+  }
+
+  relationship mcp {
+    color sky
+    line dashed
+  }
+
+  relationship pluginLink {
+    color amber
+    line dashed
+  }
+
+  relationship documents {
+    color muted
+    line dotted
+  }
+}

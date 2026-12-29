@@ -21,26 +21,15 @@
 
 **OpenSecond** is a personal AI assistant you run on your own hardware, built on a modular stack of standalone Rust workspaces. Every foundation crate is designed with a zero-I/O core, strict lints (`unsafe_code = "deny"`, `missing_docs = "warn"`), architectural decision records, runnable walkthroughs, and illustrated first-principles explainers—so you can use the full assistant or embed any building block independently.
 
-```mermaid
-flowchart TB
-    subgraph Product["Product & Standalone Tools"]
-        OS["opensecond — Rust server, runner, desktop, mobile, extension, CLI"]
-        EXT["extensions — 13 client extensions · 17 Rust server plugins"]
-        MEM["memory — Standalone local-first AI agent memory & MCP server"]
-    end
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/opensecond/.github/main/assets/diagrams/dark/ecosystem.png">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/opensecond/.github/main/assets/diagrams/light/ecosystem.png">
+    <img alt="OpenSecond Ecosystem Architecture (LikeC4)" src="https://raw.githubusercontent.com/opensecond/.github/main/assets/diagrams/light/ecosystem.png" width="100%">
+  </picture>
+</p>
 
-    subgraph Foundations["Open Rust Foundations (MIT OR Apache-2.0)"]
-        COG["cognition · 9 crates — memory · grounding · revision · focus · wake · perceive · route · scope"]
-        RUN["runtime · 15 crates — identity · vault · capability · rebac · durable · fleet · gateway · push · mcp"]
-        CON["connectors · 13 crates — push/pull engine · SQLite/Postgres · OAuth · GitHub · Gmail · Calendar · Slack · MCP"]
-    end
-
-    OS --> EXT
-    OS --> COG
-    OS --> RUN
-    OS --> CON
-    MEM --> COG
-```
+<sub>Diagram modeled in <a href="https://github.com/opensecond/.github/tree/main/diagrams">LikeC4 (<code>diagrams/*.c4</code>)</a>. Run <code>npx likec4 start diagrams</code> locally for the interactive zoomable view.</sub>
 
 ## Product & Tools
 
@@ -54,6 +43,14 @@ flowchart TB
 ## Open Rust Foundations
 
 All three foundation workspaces are dual-licensed under **MIT OR Apache-2.0** and can be embedded independently in any Rust project:
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/opensecond/.github/main/assets/diagrams/dark/foundations.png">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/opensecond/.github/main/assets/diagrams/light/foundations.png">
+    <img alt="OpenSecond Open Rust Foundations (37 Live Crates, LikeC4)" src="https://raw.githubusercontent.com/opensecond/.github/main/assets/diagrams/light/foundations.png" width="100%">
+  </picture>
+</p>
 
 ### [`opensecond/cognition`](https://github.com/opensecond/cognition) — *The Cognition Layer (9 live crates)*
 Zero-I/O cognitive and knowledge primitives, most with optional `sqlite` and `mcp` features ([illustrated explainers](https://opensecond.github.io/cognition/)):

@@ -1,0 +1,37 @@
+views {
+  view ecosystem {
+    title 'OpenSecond Ecosystem'
+    description 'How the self-hosted OpenSecond assistant, vertical extensions, and standalone agent memory compose the three open Rust foundation workspaces.'
+
+    include
+      user,
+      aiClients,
+      opensecond,
+      extensions,
+      memory,
+      cognition,
+      runtime,
+      connectors,
+      externalServices,
+      explainers
+
+    autoLayout TopBottom 90 70
+  }
+
+  view foundations {
+    title 'Open Rust Foundations (37 Live Crates)'
+    description 'Internal breakdown of opensecond/cognition (9 crates), opensecond/runtime (15 crates), and opensecond/connectors (13 crates) — dual-licensed MIT OR Apache-2.0.'
+
+    include
+      opensecond,
+      memory,
+      cognition,
+      cognition.*,
+      runtime,
+      runtime.*,
+      connectors,
+      connectors.*
+
+    autoLayout LeftRight 110 75
+  }
+}

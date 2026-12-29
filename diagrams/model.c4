@@ -1,0 +1,149 @@
+model {
+  user = actor 'You (Self-Host Owner)' {
+    description 'Runs OpenSecond on personal hardware across desktop, mobile, browser, and CLI.'
+  }
+
+  aiClients = external 'AI Coding Tools (MCP)' {
+    technology 'Claude Code · Cursor · T3 Code · Zed · Codex'
+    description 'Any MCP-capable coding agent connecting over stdio or Streamable HTTP.'
+  }
+
+  externalServices = external 'External Services & Models' {
+    technology 'LLM APIs · GitHub · Gmail · Calendar · Slack · APNs/FCM'
+    description 'Upstream model providers, messaging/mail SaaS, and mobile push networks.'
+  }
+
+  opensecond = product 'opensecond/opensecond' {
+    technology 'Rust · Electron · React · Mobile · Nix'
+    description 'Self-hosted personal AI assistant: server, runner, desktop, mobile, extension, CLI, and shared client packages.'
+  }
+
+  extensions = extensionPack 'opensecond/extensions' {
+    technology '13 Client Extensions · 17 Rust Plugins'
+    description 'Official VS Code-style vertical extensions (client ESM + Rust microkernel server plugins).'
+  }
+
+  memory = tool 'opensecond/memory' {
+    technology 'Rust · SQLite WAL/FTS5 · MCP · CLI'
+    description 'Standalone local-first AI agent memory and MCP server built on opensecond/cognition.'
+  }
+
+  explainers = docs 'opensecond.github.io' {
+    technology 'Architecture Explainers · Glossary'
+    description 'Illustrated first-principles deep-dives, mathematical walkthroughs, and shared glossary.'
+  }
+
+  cognition = workspace 'opensecond/cognition' {
+    technology '9 Zero-I/O Rust Crates · MIT / Apache-2.0'
+    description 'Memory, grounding, belief revision, compaction, wake gating, focus, perception, routing, and scopes.'
+
+    mnemonic = cognitionCrate 'mnemonic' {
+      technology 'FSRS-5 · Concept Graph'
+      description 'Human concept memory & active recall with optional SQLite/MCP.'
+    }
+
+    ground = cognitionCrate 'ground' {
+      technology 'EDC · Bayes Gate'
+      description 'Entity, relation, predicate, and UTC temporal grounding.'
+    }
+
+    revision = cognitionCrate 'revision' {
+      technology 'Bi-Temporal AGM · TMS'
+      description 'Belief revision, epistemic entrenchment, and conflict resolution.'
+    }
+
+    compact = cognitionCrate 'compact' {
+      technology 'IB Knapsack · Paging'
+      description 'Observation masking, KV stratification, and lossless disk paging.'
+    }
+
+    attention = cognitionCrate 'wake · focus · perceive' {
+      technology 'Salience · Sticky-CRP · GBNF'
+      description 'VoC wake gating, discourse focus stack, and constrained perception.'
+    }
+
+    routing = cognitionCrate 'route · scope' {
+      technology 'DIFC Lattice · Scope Tree'
+      description 'Trust-lattice routing with conformal abstention and Space scopes.'
+    }
+  }
+
+  runtime = workspace 'opensecond/runtime' {
+    technology '15 Zero-I/O Rust Crates · MIT / Apache-2.0'
+    description 'Cryptographic identity, access control, vault, durability, fleet, supervision, and protocol codecs.'
+
+    trust = runtimeCrate 'identity · capability · rebac · vault' {
+      technology 'Ed25519 · Zanzibar · XChaCha20'
+      description 'Machine identity, monotonic grants, ReBAC proofs, and secret brokering.'
+    }
+
+    execution = runtimeCrate 'durable · fleet · agent-turn' {
+      technology 'Fenced Leases · Phi Accrual'
+      description 'Crash-safe checkpoints/outbox, liveness detection, and turn lanes.'
+    }
+
+    orchestration = runtimeCrate 'compute · supervise · install · provisioner' {
+      technology 'Budget Brakes · Cloud-Init'
+      description 'Space compute failover, work contracts, host lifecycle, and VPS rollout.'
+    }
+
+    codecs = runtimeCrate 'model-gateway · push · mcp-client · screen' {
+      technology 'Anthropic↔OpenAI · APNs/FCM · MCP'
+      description 'Wire/SSE model translation, push codecs, Streamable HTTP MCP, and live screen.'
+    }
+  }
+
+  connectors = workspace 'opensecond/connectors' {
+    technology '13 Modular Rust Crates · MIT / Apache-2.0'
+    description 'Connector contracts, hybrid push/pull ingestion engine, OAuth vault, and SaaS adapters.'
+
+    engine = connectorCrate 'core · runtime · oauth' {
+      technology 'Push-Hint + Cursor-Pull · PKCE'
+      description 'Zero-I/O contracts, Tokio lease-fenced ingestion, and AES-256-GCM tokens.'
+    }
+
+    storage = connectorCrate 'sqlite · postgres' {
+      technology 'WAL · SKIP LOCKED'
+      description 'Multi-tenant state store, event sink, and lease persistence adapters.'
+    }
+
+    adapters = connectorCrate 'github · gmail · calendar · drive · outlook · slack · imap · mcp' {
+      technology '8 Live Adapters'
+      description 'Webhooks, delta sync cursors, backfill recovery, and outbound actions.'
+    }
+  }
+
+  // Ecosystem relationships
+  user -> opensecond 'Chats, tasks, approvals & local apps'
+  user -> memory 'CLI & local SQLite memory store'
+  aiClients -[mcp]-> memory 'MCP (stdio / Streamable HTTP)'
+
+  opensecond -[pluginLink]-> extensions 'Loads client UI & Rust plugins'
+  opensecond -> cognition 'Memory, belief revision, focus & routing'
+  opensecond -> runtime 'Identity, vault, leases, gateway & push'
+  opensecond -> connectors 'Ingests mail, chat, calendar & repo signals'
+
+  memory -> cognition 'Direct zero-I/O cognitive engine'
+
+  runtime -> externalServices 'LLM gateway, APNs/FCM & MCP calls'
+  connectors -> externalServices 'Webhooks, OAuth & delta APIs'
+
+  explainers -[documents]-> cognition 'Explainers'
+  explainers -[documents]-> runtime 'Explainers'
+  explainers -[documents]-> connectors 'Explainers'
+
+  // Detailed foundation relationships
+  memory -> cognition.mnemonic 'FSRS-5 & concept graph'
+  memory -> cognition.ground 'Entity grounding'
+  memory -> cognition.revision 'AGM supersession'
+  memory -> cognition.routing 'Space isolation'
+
+  opensecond -> runtime.trust 'Auth & secrets'
+  opensecond -> runtime.execution 'Durable turns & fleet'
+  opensecond -> runtime.orchestration 'Compute & supervision'
+  opensecond -> runtime.codecs 'Gateway, push & MCP'
+
+  opensecond -> connectors.engine 'Runs hybrid sync'
+  connectors.engine -> connectors.storage 'Persists cursors & events'
+  connectors.engine -> connectors.adapters 'Dispatches push/pull'
+}
