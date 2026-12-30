@@ -35,9 +35,9 @@
 
 | Repository | What it is | License |
 | --- | --- | --- |
-| [**`opensecond/opensecond`**](https://github.com/opensecond/opensecond) | Main monorepo: self-hosted Rust server & runner, Desktop app (Electron + React/TypeScript), Mobile app, Browser extension, CLI, shared `@opensecond/*` client packages, and Nix flake. | PolyForm Noncommercial 1.0.0 |
-| [**`opensecond/memory`**](https://github.com/opensecond/memory) | Standalone local-first AI agent memory & MCP server (`stdio` + Streamable HTTP) and CLI built on `opensecond/cognition` + SQLite (WAL + FTS5). Drop into Claude Code, Cursor, T3 Code, Zed, Codex, or Antigravity in 30 seconds. | MIT OR Apache-2.0 |
-| [**`opensecond/extensions`**](https://github.com/opensecond/extensions) | Official vertical extensions (`extensions/<name>/{client,server}/`) housing 13 framework-neutral client extensions and 17 Rust microkernel server plugins. | PolyForm Noncommercial 1.0.0 |
+| [**`opensecond/opensecond`**](https://github.com/opensecond/opensecond) | Main monorepo: microkernel Rust server (6-crate internal DAG, zero in-tree `plugins/`, drop-in `~/.opensecond/extensions/` runtime loader + loopback MCP tool wiring) & runner, Desktop app (Electron + React/TypeScript), Mobile app, Browser extension, CLI, shared `@opensecond/*` client packages, and Nix flake. | PolyForm Noncommercial 1.0.0 |
+| [**`opensecond/memory`**](https://github.com/opensecond/memory) | Standalone local-first AI agent memory & MCP server (`stdio` + Streamable HTTP) and CLI built on `opensecond/cognition` + SQLite (WAL + FTS5) with a pluggable 5-slot `MemoryPipeline`. Drop into Claude Code, Cursor, T3 Code, Zed, Codex, or Antigravity in 30 seconds. | MIT OR Apache-2.0 |
+| [**`opensecond/extensions`**](https://github.com/opensecond/extensions) | Official vertical extensions (`extensions/<name>/{client,server}/`) housing 19 framework-neutral client extensions (19/19 Desktop & Mobile parity) and 26 Rust microkernel server plugins. | PolyForm Noncommercial 1.0.0 |
 | [**`opensecond/homebrew-tap`**](https://github.com/opensecond/homebrew-tap) | Official Homebrew formulae for OpenSecond CLI tools (`brew install opensecond/tap/opensecond-memory`). | MIT OR Apache-2.0 |
 
 ## Open Rust Foundations
@@ -77,7 +77,7 @@ Modular connector contracts and hybrid push-hint + cursor-pull ingestion ([illus
 
 ## Architecture & Research
 
-- [**`opensecond/opensecond.github.io`**](https://github.com/opensecond/opensecond.github.io) — Illustrated deep-dives, mathematical walkthroughs, and the shared [glossary](https://opensecond.github.io/glossary/) covering Cognition, Runtime, and Connectors at **[opensecond.github.io](https://opensecond.github.io/)**.
+- [**`opensecond/opensecond.github.io`**](https://github.com/opensecond/opensecond.github.io) — Illustrated deep-dives, mathematical walkthroughs, the public [World Memory Eval Scoreboard](https://opensecond.github.io/eval/), and the shared [glossary](https://opensecond.github.io/glossary/) covering Cognition, Runtime, and Connectors at **[opensecond.github.io](https://opensecond.github.io/)**.
 - [**Documentation & ADRs**](https://opensecond.ai/docs/) — Installation, CLI usage, architecture guides, API reference, and decision records at **[opensecond.ai/docs](https://opensecond.ai/docs/)**.
 
 ## Quick Start

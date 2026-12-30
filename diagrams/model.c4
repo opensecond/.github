@@ -14,23 +14,23 @@ model {
   }
 
   opensecond = product 'opensecond/opensecond' {
-    technology 'Rust · Electron · React · Mobile · Nix'
-    description 'Self-hosted personal AI assistant: server, runner, desktop, mobile, extension, CLI, and shared client packages.'
+    technology 'Microkernel Core · 6-Crate DAG · Electron · Mobile · Nix'
+    description 'Self-hosted personal AI assistant: microkernel server (0 in-tree plugins, drop-in ~/.opensecond/extensions/ runtime loader), runner, desktop, mobile, browser extension, CLI, and shared client packages.'
   }
 
   extensions = extensionPack 'opensecond/extensions' {
-    technology '13 Client Extensions · 17 Rust Plugins'
-    description 'Official VS Code-style vertical extensions (client ESM + Rust microkernel server plugins).'
+    technology '19 Client Extensions (19/19 Parity) · 26 Rust Plugins'
+    description 'Official VS Code-style vertical extensions (prebuilt client ESM + Tier-1 declarative views + Rust microkernel server plugins).'
   }
 
   memory = tool 'opensecond/memory' {
-    technology 'Rust · SQLite WAL/FTS5 · MCP · CLI'
-    description 'Standalone local-first AI agent memory and MCP server built on opensecond/cognition.'
+    technology 'Rust · Pluggable MemoryPipeline · SQLite · MCP · CLI'
+    description 'Standalone local-first AI agent memory and MCP server with a pluggable 5-slot cognitive pipeline built on opensecond/cognition.'
   }
 
   explainers = docs 'opensecond.github.io' {
-    technology 'Architecture Explainers · Glossary'
-    description 'Illustrated first-principles deep-dives, mathematical walkthroughs, and shared glossary.'
+    technology 'Explainers · /eval/ Scoreboard · Glossary'
+    description 'Illustrated first-principles deep-dives, World Memory Eval scoreboard, mathematical walkthroughs, and shared glossary.'
   }
 
   cognition = workspace 'opensecond/cognition' {
